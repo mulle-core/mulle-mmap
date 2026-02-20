@@ -24,7 +24,7 @@ System page size: 4096 bytes
 Phase 1: Allocating shared page in parent
   SUCCESS: Allocated shared page
   Parent initialized shared memory with pattern: 0x12, 0x34, ..., 0x56, 0x78
-Phase 2: Forking child process
+Phase 2: Launching child process
   CHILD: Checking shared memory content
   CHILD: SUCCESS - Can read parent's data from shared memory
   CHILD: Modified shared memory (added 0xAB, 0xCD, 0xEF)
@@ -55,7 +55,7 @@ System page size: 4096 bytes
 Phase 1: Allocating shared page in parent
   SUCCESS: Allocated shared page
   Parent initialized shared memory with pattern: 0x12, 0x34, ..., 0x56, 0x78
-Phase 2: Forking child process
+Phase 2: Launching child process
   PARENT: Waiting for child
   PARENT: Child completed successfully
 Phase 3: Parent checking child modifications
