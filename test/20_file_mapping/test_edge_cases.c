@@ -7,6 +7,10 @@
 #include <unistd.h>
 
 
+//  the checked-in fixture next to this test
+#define LARGE_TXT_SIZE  16384
+
+
 static void test_unaligned_offsets( void)
 {
    struct mulle_mmap   info;
@@ -19,14 +23,17 @@ static void test_unaligned_offsets( void)
    printf( "Testing unaligned offset mappings:\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "  System page size: %zu bytes\n", page_size);
+   //  The page size and the granularity are the platform's numbers, not this
+   //  test's: they go to stderr, where a reader sees them without either of them
+   //  becoming something a golden has to agree about.
+   fprintf( stderr, "  System page size: %zu bytes\n", page_size);
 
    for( i = 0; i < num_offsets; i++)
    {
       size_t offset = test_offsets[i];
       
-      // Skip offsets that are too large for our large file (16KB)
-      if( offset >= 16384)
+      // Skip offsets that are too large for our large file
+      if( offset >= LARGE_TXT_SIZE)
          continue;
          
       printf( "  Testing offset %zu:\n", offset);
@@ -198,37 +205,55 @@ static void test_page_boundary_alignments( void)
 {
    struct mulle_mmap   info;
    size_t              page_size;
-   size_t              offsets_around_page[8];
+   size_t              granularity;
+   size_t              offsets_around_granularity[8];
    size_t              i;
+   size_t              skipped;
    int                 rval;
 
    printf( "Testing page boundary alignments:\n");
    
-   page_size = mulle_mmap_get_system_pagesize();
-   printf( "  System page size: %zu bytes\n", page_size);
+   page_size   = mulle_mmap_get_system_pagesize();
+   granularity = mulle_mmap_get_allocation_granularity();
+   //  The page size and the granularity are the platform's numbers, not this
+   //  test's: they go to stderr, where a reader sees them without either of them
+   //  becoming something a golden has to agree about.
+   fprintf( stderr, "  System page size: %zu bytes\n", page_size);
+   fprintf( stderr, "  Mapping granularity: %zu bytes\n", granularity);
 
-   // Test offsets around page boundaries
-   offsets_around_page[0] = page_size - 4;
-   offsets_around_page[1] = page_size - 2;
-   offsets_around_page[2] = page_size - 1;
-   offsets_around_page[3] = page_size;
-   offsets_around_page[4] = page_size + 1;
-   offsets_around_page[5] = page_size + 2;
-   offsets_around_page[6] = page_size + 4;
-   offsets_around_page[7] = page_size * 2;
+   // An *offset* keeps the mapping granularity, not the page size. On POSIX the
+   // two are the same number, on Windows the offset one is the bigger: an offset
+   // of a page is not one a view may sit at there.
+   offsets_around_granularity[0] = granularity - 4;
+   offsets_around_granularity[1] = granularity - 2;
+   offsets_around_granularity[2] = granularity - 1;
+   offsets_around_granularity[3] = granularity;
+   offsets_around_granularity[4] = granularity + 1;
+   offsets_around_granularity[5] = granularity + 2;
+   offsets_around_granularity[6] = granularity + 4;
+   offsets_around_granularity[7] = granularity * 2;
 
+   skipped = 0;
    for( i = 0; i < 8; i++)
    {
-      size_t offset = offsets_around_page[i];
+      size_t offset = offsets_around_granularity[i];
       
-      // Skip offsets beyond our large file
-      if( offset >= 16384)
+      //  An offset needs the mapping length to still fit into the fixture.
+      //  On Windows the granularity is 64 KiB, so every offset here misses that
+      //  and the block below does not run: a reader has to be told, because a
+      //  silent skip looks exactly like a pass. Crossing the granularity
+      //  boundary is exercised by the unaligned offsets above on every platform,
+      //  what this block adds is the crossing *into the next* granularity block.
+      if( offset + page_size > LARGE_TXT_SIZE)
+      {
+         skipped++;
          continue;
+      }
          
-      printf( "  Testing page-relative offset %zu (page_size %s %zu):\n", 
+      printf( "  Testing granularity-relative offset %zu (granularity %s %zu):\n", 
               offset, 
-              (offset < page_size) ? "-" : "+", 
-              (offset < page_size) ? (page_size - offset) : (offset - page_size));
+              (offset < granularity) ? "-" : "+", 
+              (offset < granularity) ? (granularity - offset) : (offset - granularity));
       
       _mulle_mmap_init( &info, mulle_mmap_read);
       
@@ -252,6 +277,13 @@ static void test_page_boundary_alignments( void)
               ((uintptr_t) data % page_size == 0) ? "YES" : "NO");
       
       _mulle_mmap_done( &info);
+   }
+   
+   if( skipped)
+   {
+      fprintf( stderr, "  NOTE: %zu of 8 granularity-boundary offsets skipped: "
+                       "granularity %zu with a %d byte fixture\n",
+                       skipped, granularity, (int) LARGE_TXT_SIZE);
    }
    
    printf( "  Page boundary alignment tests completed\n\n");

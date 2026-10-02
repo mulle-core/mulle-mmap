@@ -8,7 +8,6 @@ These tests verify mulle_mmap_alloc_pages() functionality:
 
 === Test: Single Page Allocation ===
 
-System page size: 4096 bytes
 Phase 1: Allocating single page
   SUCCESS: Allocated 4096 bytes
 Phase 2: Testing zero-filled guarantee
@@ -33,8 +32,6 @@ Phase 4: Freeing pages
 Test completed successfully
 
 === Test: Various Page Size Multiples ===
-
-System page size: 4096 bytes
 
 Test 1: Allocating 1 pages (4096 bytes)
   SUCCESS: Allocated 4096 bytes
@@ -82,7 +79,6 @@ Various page size tests completed
 
 === Test: Non-Page-Aligned Allocation Sizes ===
 
-System page size: 4096 bytes
 Testing allocation of non-page-aligned sizes
 
 Test 1: Requesting 100 bytes (non-page-aligned)

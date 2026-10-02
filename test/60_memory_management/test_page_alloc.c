@@ -17,7 +17,8 @@ static void test_single_page_allocation( void)
    printf( "=== Test: Single Page Allocation ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    printf( "Phase 1: Allocating single page\n");
    
@@ -86,7 +87,7 @@ static void test_multiple_page_allocation( void)
    size_t page_size;
    size_t alloc_size;
    size_t num_pages;
-   size_t i, j;
+   size_t i;
    int    rval;
 
    printf( "=== Test: Multiple Page Allocation ===\n\n");
@@ -182,7 +183,7 @@ static void test_various_page_sizes( void)
    printf( "=== Test: Various Page Size Multiples ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n\n", page_size);
+   fprintf( stderr, "System page size: %zu bytes\n\n", page_size);
    
    for( i = 0; i < num_tests; i++)
    {
@@ -254,7 +255,8 @@ static void test_non_page_aligned_sizes( void)
    printf( "=== Test: Non-Page-Aligned Allocation Sizes ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    printf( "Testing allocation of non-page-aligned sizes\n\n");
    
    for( i = 0; i < num_tests; i++)

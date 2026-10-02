@@ -18,7 +18,6 @@ Test completed
 
 === Test: Freeing With Wrong Size ===
 
-System page size: 4096 bytes
 Allocating: 8192 bytes (2 pages)
 Phase 1: Allocating pages
   SUCCESS: Allocated 8192 bytes
@@ -33,7 +32,6 @@ Test completed
 
 === Test: Double Free Scenarios ===
 
-System page size: 4096 bytes
 Phase 1: Allocating page
   SUCCESS: Allocated 4096 bytes
 Phase 2: First free
@@ -62,7 +60,6 @@ Test completed
 
 === Test: Memory Alignment Expectations ===
 
-System page size: 4096 bytes
 Phase 1: Testing alignment of allocated pages
   1 pages: Page-aligned ✓
   2 pages: Page-aligned ✓
@@ -76,7 +73,6 @@ Test completed
 
 === Test: Concurrent Multiple Allocations ===
 
-System page size: 4096 bytes
 Phase 1: Allocating multiple pages simultaneously
   Chunk 0: 4096 bytes
   Chunk 1: 8192 bytes

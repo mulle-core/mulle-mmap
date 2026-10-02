@@ -46,7 +46,8 @@ static void test_free_wrong_size( void)
    page_size = mulle_mmap_get_system_pagesize();
    alloc_size = page_size * 2;  // Allocate 2 pages
    
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    printf( "Allocating: %zu bytes (2 pages)\n", alloc_size);
    
    printf( "Phase 1: Allocating pages\n");
@@ -113,7 +114,8 @@ static void test_double_free( void)
    printf( "=== Test: Double Free Scenarios ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    printf( "Phase 1: Allocating page\n");
    
@@ -237,7 +239,8 @@ static void test_alignment_expectations( void)
    printf( "=== Test: Memory Alignment Expectations ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    printf( "Phase 1: Testing alignment of allocated pages\n");
    
@@ -283,7 +286,8 @@ static void test_concurrent_allocations( void)
    printf( "=== Test: Concurrent Multiple Allocations ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    printf( "Phase 1: Allocating multiple pages simultaneously\n");
    

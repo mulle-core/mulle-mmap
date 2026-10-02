@@ -8,9 +8,7 @@ These tests verify the complete memory management functionality:
 
 === Test: System Page Size Query ===
 
-System page size: 4096 bytes
 SUCCESS: Page size is power of 2
-INFO: Standard 4KB page size
 Test completed successfully
 
 === Test: Basic Page Operations ===
@@ -32,8 +30,6 @@ Phase 5: Cleanup
 Test completed successfully
 
 === Test: Page Size Variations ===
-
-System page size: 4096 bytes
 
 Test 1: 1 pages (4096 bytes)
   Regular pages: SUCCESS

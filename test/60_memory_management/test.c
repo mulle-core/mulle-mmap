@@ -16,7 +16,8 @@ static void test_system_pagesize( void)
    // Get system page size
    page_size = mulle_mmap_get_system_pagesize();
    
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    // Basic sanity checks
    if( page_size == 0)
@@ -27,29 +28,31 @@ static void test_system_pagesize( void)
    
    if( page_size & (page_size - 1))
    {
-      printf( "WARNING: Page size %zu is not a power of 2\n", page_size);
+      //  the value itself is the platform's, so it goes to stderr
+      fprintf( stderr, "WARNING: Page size %zu is not a power of 2\n", page_size);
    }
    else
    {
       printf( "SUCCESS: Page size is power of 2\n");
    }
    
-   // Common page sizes
+   //  Which class the size falls in is a platform fact, not a criterion:
+   //  the same test would otherwise need a golden per platform.
    if( page_size == 4096)
    {
-      printf( "INFO: Standard 4KB page size\n");
+      fprintf( stderr, "INFO: Standard 4KB page size\n");
    }
    else if( page_size == 8192)
    {
-      printf( "INFO: 8KB page size\n");
+      fprintf( stderr, "INFO: 8KB page size\n");
    }
    else if( page_size == 65536)
    {
-      printf( "INFO: 64KB page size (large pages)\n");
+      fprintf( stderr, "INFO: 64KB page size (large pages)\n");
    }
    else
    {
-      printf( "INFO: Non-standard page size: %zu bytes\n", page_size);
+      fprintf( stderr, "INFO: Non-standard page size: %zu bytes\n", page_size);
    }
    
    printf( "Test completed successfully\n\n");
@@ -197,7 +200,7 @@ static void test_page_size_variations( void)
    printf( "=== Test: Page Size Variations ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n\n", page_size);
+   fprintf( stderr, "System page size: %zu bytes\n\n", page_size);
    
    for( i = 0; i < num_tests; i++)
    {

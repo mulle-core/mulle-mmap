@@ -7,7 +7,6 @@ These tests verify that mulle-mmap supports partial unmapping:
 
 === Test: Partial Unmap - Three Pages, Remove Middle ===
 
-System page size: 4096 bytes
 Total allocation: 12288 bytes (3 pages)
 Phase 1: Allocating 3 pages
   SUCCESS: Allocated 3 pages

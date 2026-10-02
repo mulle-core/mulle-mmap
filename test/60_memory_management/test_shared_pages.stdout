@@ -7,7 +7,6 @@ These tests verify mulle_mmap_alloc_shared_memory() functionality:
 
 === Test: Shared Page Allocation ===
 
-System page size: 4096 bytes
 Phase 1: Allocating shared page
   SUCCESS: Allocated shared 4096 bytes
 Phase 2: Testing zero-filled guarantee
@@ -20,7 +19,6 @@ Test completed successfully
 
 === Test: Shared Pages Between Parent and Child Process ===
 
-System page size: 4096 bytes
 Phase 1: Allocating shared page in parent
   SUCCESS: Allocated shared page
   Parent initialized shared memory with pattern: 0x12, 0x34, ..., 0x56, 0x78
@@ -38,7 +36,6 @@ These tests verify mulle_mmap_alloc_shared_memory() functionality:
 
 === Test: Shared Page Allocation ===
 
-System page size: 4096 bytes
 Phase 1: Allocating shared page
   SUCCESS: Allocated shared 4096 bytes
 Phase 2: Testing zero-filled guarantee
@@ -51,7 +48,6 @@ Test completed successfully
 
 === Test: Shared Pages Between Parent and Child Process ===
 
-System page size: 4096 bytes
 Phase 1: Allocating shared page in parent
   SUCCESS: Allocated shared page
   Parent initialized shared memory with pattern: 0x12, 0x34, ..., 0x56, 0x78

@@ -1,7 +1,6 @@
 === Edge Cases and Alignment Tests ===
 
 Testing unaligned offset mappings:
-  System page size: 65536 bytes
   Testing offset 1:
     SUCCESS - Length: 1024, Mapped: 1025, MapOffset: 1
     First byte at offset 1: 0x59
@@ -84,7 +83,6 @@ Testing boundary conditions:
   Boundary condition tests completed
 
 Testing page boundary alignments:
-  System page size: 65536 bytes
   Page boundary alignment tests completed
 
 === All Edge Case and Alignment Tests Completed ===

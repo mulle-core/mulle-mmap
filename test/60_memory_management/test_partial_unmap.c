@@ -20,7 +20,8 @@ static void test_partial_unmap_three_pages( void)
    page_size = mulle_mmap_get_system_pagesize();
    total_size = page_size * 3;  // 3 pages
    
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    printf( "Total allocation: %zu bytes (3 pages)\n", total_size);
    
    printf( "Phase 1: Allocating 3 pages\n");

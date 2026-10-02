@@ -7,8 +7,7 @@ These tests verify that mulle-mmap supports partial unmapping:
 
 === Test: Partial Unmap - Three Pages, Remove Middle ===
 
-System page size: 65536 bytes
-Total allocation: 196608 bytes (3 pages)
+Total allocation: 12288 bytes (3 pages)
 Phase 1: Allocating 3 pages
   SUCCESS: Allocated 3 pages
     Page 1: [allocated]
@@ -38,10 +37,10 @@ Phase 1: Allocating 3 pages
   SUCCESS: Allocated 3 pages
 Phase 2: Attempting to unmap non-page-aligned region
   This should either work or fail gracefully
-  Attempting to unmap 65536 bytes starting at offset 32768
-  INFO: Non-aligned unmap rejected (errno: Success)
-  This is expected - most implementations require page alignment
-  SUCCESS: Full region freed normally
+  Attempting to unmap 4096 bytes starting at offset 2048
+  INFO: Non-aligned unmap succeeded (implementation allows it)
+  Attempting to free remaining fragments...
+  NOTE: Partial cleanup of remaining fragments is complex
 Test completed
 
 === All Partial Unmap Tests Completed ===

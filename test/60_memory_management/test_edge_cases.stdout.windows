@@ -18,12 +18,11 @@ Test completed
 
 === Test: Freeing With Wrong Size ===
 
-System page size: 65536 bytes
-Allocating: 131072 bytes (2 pages)
+Allocating: 8192 bytes (2 pages)
 Phase 1: Allocating pages
-  SUCCESS: Allocated 131072 bytes
+  SUCCESS: Allocated 8192 bytes
 Phase 2: Attempting to free with wrong size
-  Attempting to free 65536 bytes (wrong size - should be 131072)
+  Attempting to free 4096 bytes (wrong size - should be 8192)
   mulle_mmap_free_pages() with wrong size returned: 0
   INFO: Function accepted wrong size (implementation-dependent behavior)
   Pages may have been partially freed
@@ -33,9 +32,8 @@ Test completed
 
 === Test: Double Free Scenarios ===
 
-System page size: 65536 bytes
 Phase 1: Allocating page
-  SUCCESS: Allocated 65536 bytes
+  SUCCESS: Allocated 4096 bytes
 Phase 2: First free
   First free returned: 0
   SUCCESS: First free succeeded
@@ -61,7 +59,6 @@ Test completed
 
 === Test: Memory Alignment Expectations ===
 
-System page size: 65536 bytes
 Phase 1: Testing alignment of allocated pages
   1 pages: Page-aligned ✓
   2 pages: Page-aligned ✓
@@ -75,18 +72,17 @@ Test completed
 
 === Test: Concurrent Multiple Allocations ===
 
-System page size: 65536 bytes
 Phase 1: Allocating multiple pages simultaneously
-  Chunk 0: 65536 bytes
-  Chunk 1: 131072 bytes
-  Chunk 2: 196608 bytes
-  Chunk 3: 262144 bytes
-  Chunk 4: 327680 bytes
-  Chunk 5: 393216 bytes
-  Chunk 6: 458752 bytes
-  Chunk 7: 524288 bytes
-  Chunk 8: 589824 bytes
-  Chunk 9: 655360 bytes
+  Chunk 0: 4096 bytes
+  Chunk 1: 8192 bytes
+  Chunk 2: 12288 bytes
+  Chunk 3: 16384 bytes
+  Chunk 4: 20480 bytes
+  Chunk 5: 24576 bytes
+  Chunk 6: 28672 bytes
+  Chunk 7: 32768 bytes
+  Chunk 8: 36864 bytes
+  Chunk 9: 40960 bytes
   SUCCESS: All 10 chunks allocated successfully
 Phase 2: Verifying data integrity
   Chunk 0: Data integrity OK

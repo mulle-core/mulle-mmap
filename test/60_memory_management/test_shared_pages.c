@@ -70,7 +70,8 @@ static void test_shared_page_allocation( void)
    printf( "=== Test: Shared Page Allocation ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    printf( "Phase 1: Allocating shared page\n");
    
@@ -257,7 +258,8 @@ static void test_shared_pages_parent_child( void)
    printf( "=== Test: Shared Pages Between Parent and Child Process ===\n\n");
    
    page_size = mulle_mmap_get_system_pagesize();
-   printf( "System page size: %zu bytes\n", page_size);
+   //  a platform number, so it goes to stderr: visible, but not a criterion
+   fprintf( stderr, "System page size: %zu bytes\n", page_size);
    
    printf( "Phase 1: Allocating shared page in parent\n");
    
