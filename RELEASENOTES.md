@@ -1,3 +1,15 @@
+## 1.2.0
+
+
+feature: add allocation granularity query and harden shared memory mapping
+
+* add `mulle_mmap_get_allocation_granularity()` for the alignment a mapping offset must keep: 65536 on Windows, page size on POSIX, distinct from the page size
+* Windows mappings now honor the requested size instead of rounding every region up to 64 KiB
+* add `mulle_mmap_file_close()` to release a handle from `mulle_mmap_file_open` without mapping it
+* `mulle_mmap_map_shared_memory()` no longer falls back to an arbitrary address: a preferred address that cannot be honored (occupied or misaligned) returns NULL, and it never replaces an existing mapping `(MAP_FIXED` removed)
+* fix file descriptor leak when mapping a file range fails
+
+
 ## 1.1.0
 
 
