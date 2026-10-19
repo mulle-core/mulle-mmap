@@ -2,6 +2,11 @@
 
 
 
+
+
+
+
+
 feature: add allocation granularity query and harden shared memory mapping
 
 * add `mulle_mmap_get_allocation_granularity()` for the alignment a mapping offset must keep: 65536 on Windows, page size on POSIX, distinct from the page size
