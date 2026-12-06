@@ -215,7 +215,7 @@ and compile all the sources that were downloaded.
 
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install mulle-mmap and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install mulle-mmap and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
