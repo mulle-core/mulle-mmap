@@ -184,7 +184,7 @@ void example_map_range( void)
 ## 7. Dependencies
 
 Direct `mulle-sde` dependency (from `.mulle/etc/sourcetree/config` and reflect headers):
-- `mulle-allocator` (requires ≥ 8.1.0, < 9.0.0)
+- `mulle-allocator` (requires ≥ 9.1.0, < 10.0.0)
 
 Transitively, `mulle-allocator` brings in `mulle-c11` primitives (types, macros, MULLE_C_NONNULL_FIRST, MULLE_C_GLOBAL).
 
