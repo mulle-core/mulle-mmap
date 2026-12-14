@@ -1,3 +1,10 @@
+### 1.2.1
+
+
+
+
+* Point the install instructions to the mulle-sde documentation site
+
 ## 1.2.0
 
 

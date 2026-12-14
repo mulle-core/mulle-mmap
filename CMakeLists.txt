@@ -1,6 +1,6 @@
 cmake_minimum_required( VERSION 3.13...99.99)
 
-project( mulle-mmap VERSION 1.2.0 LANGUAGES C)
+project( mulle-mmap VERSION 1.2.1 LANGUAGES C)
 
 #
 # The library advertises C11 (see the "std" badge) and POSIX.1-2008 (see the

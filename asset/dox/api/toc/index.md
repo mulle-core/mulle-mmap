@@ -4,7 +4,7 @@
 
 - mulle-mmap is a small cross-platform C library for memory-mapped files and page-level OS memory allocation.
 - Solves efficient file I/O and OS page allocation needs by exposing simple mapping and page APIs that wrap POSIX mmap/munmap and Windows CreateFileMapping/MapViewOfFile.
-- Key features: page allocation (zero-filled), shared-memory pages for IPC (including Android via syscall fallback), file mapping (whole file or ranges), safe wrappers and platform-specific handles. Current version 1.1.0.
+- Key features: page allocation (zero-filled), shared-memory pages for IPC (including Android via syscall fallback), file mapping (whole file or ranges), safe wrappers and platform-specific handles. Current version 1.2.1.
 - Component of mulle-core; depends on mulle-allocator / mulle-c11 primitives via project reflect headers.
 
 ## 2. Key Concepts & Design Philosophy
